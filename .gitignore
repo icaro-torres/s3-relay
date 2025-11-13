@@ -1,24 +1,79 @@
-# Compiled class file
-*.class
+# =========================================================
+# Arquivos Gerais de Sistema Operacional
+# =========================================================
+.DS_Store
+Thumbs.db
 
-# Log file
+# =========================================================
+# Java / Maven (Seu "target/" é o mais importante)
+# =========================================================
+/target/
 *.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# =========================================================
+# Python / Lambda (Novo)
+# =========================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+/venv/
+/.venv/
+
+# =========================================================
+# Terraform / IaC (Novo e Importante!)
+# =========================================================
+# Ignora o cache de plugins e provedores
+.terraform/
+
+# Ignora os "arquivos de estado" locais
+# (Eles podem conter segredos!)
+terraform.tfstate
+terraform.tfstate.backup
+
+# Ignora arquivos de "plano"
+*.tfplan
+
+# NUNCA ENVIE ARQUIVOS DE VARIÁVEIS COM SEGREDOS!
+*.tfvars
+*.tfvars.json
+
+# Ignora o lock (opcional, mas bom para projetos solo)
+.terraform.lock.hcl
+
+# =========================================================
+# Artefatos de Build (Nosso .zip da Lambda) (Novo)
+# =========================================================
+# Ignora o zip da Lambda que o Ansible ou script vai criar
+lambda_package.zip
+/build/
+
+# =========================================================
+# IDEs (Sua lista estava ótima, apenas organizei)
+# =========================================================
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### VS Code ###
+.vscode/
+
+### STS / Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
