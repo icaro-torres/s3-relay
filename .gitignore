@@ -2,67 +2,155 @@
 # Arquivos Gerais de Sistema Operacional
 # =========================================================
 .DS_Store
+.DS_Store?
+._*
+.Trashes
+ehthumbs.db
 Thumbs.db
+Desktop.ini
 
 # =========================================================
-# Java / Maven (Seu "target/" é o mais importante)
+# Variáveis de Ambiente e Segredos (CRÍTICO)
+# =========================================================
+# Nunca commite arquivos.env!
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# =========================================================
+# Java / Maven
 # =========================================================
 /target/
 *.log
+*.class
+
+# Pacotes
 *.jar
 *.war
+*.ear
+*.nar
+
+# Arquivos de release e cache do Maven
+release.properties
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs de erro da JVM
+hs_err_pid*
 
 # =========================================================
-# Python / Lambda (Novo)
+# Python / Lambda
 # =========================================================
+# Bytecode e Cache
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
+*.py[cod]
+*$py.class
+
+# Ambientes Virtuais
 /venv/
 /.venv/
+/env/
+/.env/
+
+# Distribuição e Build Python
+/build/
+/dist/
+*.egg-info/
+.eggs/
+
+# Testes e Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Instalação de bibliotecas no diretório local (comum em Lambda)
+/package/
+/lib/
 
 # =========================================================
-# Terraform / IaC (Novo e Importante!)
+# Terraform / IaC
 # =========================================================
-# Ignora o cache de plugins e provedores
+# Diretório local do init (binários dos providers e módulos)
 .terraform/
 
-# Ignora os "arquivos de estado" locais
-# (Eles podem conter segredos!)
-terraform.tfstate
-terraform.tfstate.backup
+# Arquivos de Estado (Estado contém senhas! NUNCA commite)
+*.tfstate
+*.tfstate.*
 
-# Ignora arquivos de "plano"
+# Workspaces do Terraform (se usar "terraform workspace new")
+terraform.tfstate.d/
+
+# Logs de Crash
+crash.log
+crash.*.log
+
+# Arquivos de Plano (Output do terraform plan)
 *.tfplan
 
-# NUNCA ENVIE ARQUIVOS DE VARIÁVEIS COM SEGREDOS!
+# Variáveis de entrada (Podem conter segredos!)
 *.tfvars
 *.tfvars.json
+# Exceção: commitar o arquivo de exemplo
+!example.tfvars
 
-# Ignora o lock (opcional, mas bom para projetos solo)
-.terraform.lock.hcl
+# Arquivos de Override (configurações locais)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI Configuration
+.terraformrc
+terraform.rc
+
+# Lock file:
+# Mantenha COMENTADO se trabalhar em equipe (deve ser commitado).
+# DESCOMENTE se for projeto solo ou tiver problemas entre OS (Mac/Windows/Linux).
+#.terraform.lock.hcl
 
 # =========================================================
-# Artefatos de Build (Nosso .zip da Lambda) (Novo)
+# Ansible (Já que você mencionou criar o zip via Ansible)
 # =========================================================
-# Ignora o zip da Lambda que o Ansible ou script vai criar
+*.retry
+*.log
+
+# =========================================================
+# Artefatos de Build (Lambda / Zips)
+# =========================================================
+# Zips gerados
+*.zip
 lambda_package.zip
-/build/
+
+# Diretórios temporários de scripts de build
+/temp_build/
+/artifact/
 
 # =========================================================
-# IDEs (Sua lista estava ótima, apenas organizei)
+# IDEs e Editores
 # =========================================================
-
-### IntelliJ IDEA ###
+# IntelliJ / JetBrains
 .idea/
 *.iml
+*.iws
+*.ipr
 
-### VS Code ###
+# VS Code
 .vscode/
+# Se quiser compartilhar settings.json e tasks.json, use:
+#.vscode/*
+#!.vscode/settings.json
+#!.vscode/tasks.json
+*.code-workspace
 
-### STS / Eclipse ###
+# Eclipse / STS
 .apt_generated
 .classpath
 .factorypath
@@ -70,8 +158,9 @@ lambda_package.zip
 .settings
 .springBeans
 .sts4-cache
+bin/
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
